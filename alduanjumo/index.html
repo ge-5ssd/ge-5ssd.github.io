@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al短剧魔改AV_短剧二创工作室_AI短剧改写平台</title>
+<meta name="description" content="Al短剧魔改AV是专注短剧二创与AI改写的工作室，提供剧本重构、分镜生成、多语配音与合规审核，助力内容团队高效产出可上线的短剧作品。">
+<meta name="keywords" content="Al短剧魔改AV,短剧二创,AI短剧改写,短剧剧本重构,分镜生成">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Al短剧魔改AV_短剧二创工作室">
+<meta property="og:description" content="AI驱动的短剧二创与改写服务，覆盖剧本、分镜、配音与审核全流程。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4b3fd6;
+  --brand-2:#0fb9a5;
+  --brand-soft:#eeeaff;
+  --ink:#1d2033;
+  --ink-2:#4a5068;
+  --line:#dfe2ef;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(29,32,51,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:clamp(15px,.95rem + .15vw,17px);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.2px}
+h1{font-size:clamp(1.7rem,1.15rem + 2.4vw,3rem)}
+h2{font-size:clamp(1.35rem,1.05rem + 1.1vw,2.1rem)}
+h3{font-size:clamp(1.05rem,.95rem + .5vw,1.35rem)}
+p{margin:0 0 1em}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,248,253,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{font-weight:800;font-size:1.05rem;color:var(--brand);letter-spacing:.5px;white-space:nowrap}
+.logo span{color:var(--brand-2)}
+.nav-links{display:flex;gap:.35rem;margin-left:auto;list-style:none;padding:0}
+.nav-links a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;
+}
+.nav-links a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+.burger{
+  margin-left:auto;display:none;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .7rem;font-size:1rem;cursor:pointer;color:var(--ink);
+}
+.burger:hover{border-color:var(--brand);color:var(--brand)}
+
+/* hero */
+.hero{
+  background:linear-gradient(140deg,#211c5e 0%,#3b2fb8 48%,#0f8fa3 100%);
+  color:#fff;padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.2rem,5vw,4rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;width:46vw;height:46vw;right:-16vw;top:-18vw;
+  background:radial-gradient(circle,rgba(15,185,165,.5),transparent 70%);
+  filter:blur(6px);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff}
+.hero h1 em{font-style:normal;color:#8ff3e4}
+.hero p.lead{font-size:1.05rem;color:#d9d7f7;max-width:44ch}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem;padding:0;list-style:none}
+.hero-tags li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.28rem .8rem;font-size:.85rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;
+  padding:.75rem 1.4rem;border-radius:12px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:#fff;color:var(--brand)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.25);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.22)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:62ch;margin-bottom:2rem}
+.sec-head .eyebrow{display:inline-block;font-size:.82rem;font-weight:800;letter-spacing:1.5px;color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem}
+.sec-head p{color:var(--ink-2)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(29,32,51,.14);border-color:#c8c2f5}
+.card h3{margin-top:0}
+.card p{color:var(--ink-2);margin-bottom:0}
+.card .num{
+  display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;margin-bottom:.8rem;
+}
+
+/* service / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc{display:flex;flex-direction:column;gap:.5rem}
+.svc .meta{font-size:.82rem;color:var(--brand-2);font-weight:700;letter-spacing:.5px}
+.svc.hidden{display:none}
+.svc .actions{display:flex;align-items:center;gap:.7rem;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.88rem;color:var(--ink-2)}
+.act-btn{
+  background:var(--brand-soft);border:1px solid transparent;color:var(--brand);
+  border-radius:999px;padding:.3rem .8rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .18s,color .18s,transform .18s;
+}
+.act-btn:hover{background:var(--brand);color:#fff}
+.act-btn.liked{background:#ffe1ea;color:#c2245a}
+.act-btn.saved{background:#e2fbf5;color:#0a8a7a}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  position:relative;background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+  padding:1.3rem 1.1rem 1.2rem;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;top:-14px;left:1rem;background:var(--brand);color:#fff;
+  font-weight:800;font-size:.85rem;padding:.2rem .6rem;border-radius:8px;
+}
+.step h3{margin:.5rem 0 .4rem}
+.step p{color:var(--ink-2);font-size:.93rem;margin:0}
+
+/* stats */
+.stats{
+  background:linear-gradient(120deg,#12204a,#2b2a7a 60%,#0b7f8d);
+  color:#fff;border-radius:24px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;
+}
+.stats strong{display:block;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);line-height:1.2;color:#9ff2e6}
+.stats span{font-size:.9rem;color:#cdd3f2}
+
+/* articles */
+.search-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search-row input{
+  flex:1 1 240px;min-width:0;font:inherit;padding:.7rem 1rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.art{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.art:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(29,32,51,.14)}
+.art img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.art .body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.art h3{font-size:1.05rem;margin-bottom:.4rem}
+.art p{color:var(--ink-2);font-size:.92rem;margin-bottom:.8rem}
+.art .foot{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#8b91ab;margin-top:auto}
+.art.hidden{display:none}
+.empty-tip{display:none;color:var(--ink-2);padding:1rem 0}
+.empty-tip.show{display:block}
+
+/* faq */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.faq-item + .faq-item{border-top:1px solid var(--line)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:700;
+  padding:1.1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--ink);
+}
+.faq-q:hover{background:#f3f2ff}
+.faq-q .ico{color:var(--brand);font-weight:800;flex:none;transition:transform .2s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.95rem}
+.faq-item.open .faq-a{display:block}
+
+/* cta */
+.cta{
+  background:var(--brand-soft);border:1px solid #d6cffb;border-radius:24px;
+  padding:clamp(1.8rem,4vw,2.8rem);text-align:center;
+}
+.cta h2{margin-bottom:.5rem}
+.cta p{color:var(--ink-2);max-width:58ch;margin-inline:auto}
+.cta .hero-actions{justify-content:center}
+.cta .btn-primary{background:var(--brand);color:#fff}
+.cta .btn-ghost{color:var(--brand);border-color:var(--brand)}
+
+/* footer */
+footer.site{background:#161a30;color:#b9bfdf;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:2.5rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.6rem}
+footer.site a{color:#b9bfdf}
+footer.site a:hover{color:#8ff3e4}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.92rem}
+.foot-bottom{
+  border-top:1px solid #2a3050;margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.85rem;color:#8e95bb;
+}
+
+/* misc widgets */
+#toTop{
+  position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;border-radius:14px;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:90;
+  background:#1d2033;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,18,34,.55);z-index:100;display:none;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .22s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal h3{margin-top:0}
+.modal p{color:var(--ink-2);font-size:.95rem}
+.modal .close{align-self:flex-end}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3,.svc-grid,.art-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:inline-block}
+  .nav-links{
+    position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;gap:0;padding:.5rem 1rem 1rem;margin:0;display:none;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.75rem .5rem;border-radius:8px}
+  .grid-3,.grid-2,.svc-grid,.art-grid,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:1rem}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding-top:2.2rem}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Al短剧<span>魔改AV</span></a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">工作室介绍</a></li>
+      <li><a href="#services">服务项目</a></li>
+      <li><a href="#process">制作流程</a></li>
+      <li><a href="#insights">观点资讯</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact">合作入口</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">Al短剧魔改AV：把成熟短剧结构，改写成<em>新的可上线作品</em></h1>
+        <p class="lead">我们是一家专注短剧二次创作与AI辅助改写的工作室。以“魔改”为核心方法论，对既有剧集重新设定人物动机、节奏与情绪爆点，用AI完成剧本扩写、分镜生成与多语配音，输出结构完整、审核可追溯的短剧成片。</p>
+        <ul class="hero-tags">
+          <li>剧本重构</li>
+          <li>分镜生成</li>
+          <li>多语配音</li>
+          <li>合规审核</li>
+          <li>批量产出</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">查看服务项目</a>
+          <a class="btn btn-ghost" href="#contact">预约方案沟通</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=70" alt="Al短剧魔改AV工作室的剪辑与配音工位，屏幕显示短剧分镜时间线" loading="lazy" width="1000" height="750">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">About Studio</span>
+        <h2 id="aboutTitle">一间把“魔改”做成标准流程的短剧工作室</h2>
+        <p>Al短剧魔改AV成立于短视频内容工业化加速的阶段。我们发现，大量团队并不缺素材与分发能力，缺的是把旧结构快速改造成新表达的手段。于是我们把改写拆成可复用的环节：结构诊断、人物重设、冲突加密、镜头语言重写、配音与字幕适配，最后交给审核清单逐项签收。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>结构诊断先行</h3>
+          <p>每个项目先做一次完整拆解：钩子出现在第几秒、转折间隔多长、情绪峰值落在哪一镜。诊断结果直接决定魔改的幅度，而不是凭经验硬改。这一步通常能帮客户省下两到三轮返工成本。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>AI负责扩写，人负责判断</h3>
+          <p>AI在改写里的角色是“高效率的候选生成器”，它给出多个台词与分镜方案，编剧团队再做取舍。人物的欲望是否成立、反转是否有铺垫、结尾是否留钩，这些判断仍由人来把关。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>合规写进流程</h3>
+          <p>我们在剧本阶段就嵌入合规检查：人物关系、情节边界、画面尺度、广告植入表述逐条核对。Al短剧魔改AV的交付清单里始终包含一份可追溯的审核记录，方便客户在平台侧提交与复盘。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Services</span>
+        <h2 id="svcTitle">短剧二创与AI改写服务项目</h2>
+        <p>按你的目标挑选服务：有人需要把一个爆款结构换成新人物，有人需要在两周内铺开三十集短剧，也有人只需要分镜与配音。点击下方标签筛选，看看哪些模块可以自由拼装。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="服务项目筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="script" aria-pressed="false">剧本重构</button>
+        <button class="chip" data-filter="visual" aria-pressed="false">分镜与画面</button>
+        <button class="chip" data-filter="audio" aria-pressed="false">配音与字幕</button>
+        <button class="chip" data-filter="review" aria-pressed="false">合规与上线</button>
+      </div>
+
+      <div class="svc-grid" id="svcGrid">
+        <article class="card svc reveal" data-cat="script">
+          <span class="meta">剧本重构</span>
+          <h3>爆款结构迁移</h3>
+          <p>保留原有节奏骨架，替换人物关系与动机设定，让旧结构长出新故事。适合需要持续更新、又不想从零构思的团队。</p>
+          <div class="actions">
+            <button class="act-btn like-btn" data-count="128">♡ 128</button>
+            <button class="act-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card svc reveal" data-cat="script">
+          <span class="meta">剧本重构</span>
+          <h3>冲突加密与反转设计</h3>
+          <p>针对前两集留存偏弱的问题，在不改变主线的前提下加密冲突节点，重新安排反转出现的位置与信息释放顺序。</p>
+          <div class="actions">
+            <button class="act-btn like-btn" data-count="96">♡ 96</button>
+            <button class="act-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card svc reveal" data-cat="visual">
+          <span class="meta">分镜与画面</span>
+          <h3>AI分镜草图生成</h3>
+          <p>根据剧本输出逐镜草图与镜头时长建议，标注景别、运动与转场方式，让拍摄或生成环节有明确的执行依据。</p>
+          <div class="actions">
+            <button class="act-btn like-btn" data-count="152">♡ 152</button>
+            <button class="act-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card svc reveal" data-cat="visual">
+          <span class="meta">分镜与画面</span>
+          <h3>镜头语言改写</h3>
+          <p>把平铺直叙的对白场景改造成有信息量的画面表达，例如用道具特写代替台词解释，减少解释型对白带来的疲态。</p>
+          <div class="actions">
+            <button class="act-btn like-btn" data-count="74">♡ 74</button>
+            <button class="act-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card svc reveal" data-cat="audio">
+          <span class="meta">配音与字幕</span>
+          <h3>多语配音与口型对齐</h3>
+          <p>支持常见语种配音，按角色音色建立声纹档案，保证同一角色跨集数的一致性，字幕时间轴与配音逐句对齐。</p>
+          <div class="actions">
+            <button class="act-btn like-btn" data-count="88">♡ 88</button>
+            <button class="act-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card svc reveal" data-cat="review">
+          <span class="meta">合规与上线</span>
+          <h3>上线前审核清单</h3>
+          <p>逐集核对人物关系、情节边界与画面尺度，输出可追溯的审核记录与修改建议，减少上线后被退回的概率。</p>
+          <div class="actions">
+            <button class="act-btn like-btn" data-count="61">♡ 61</button>
+            <button class="act-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" aria-labelledby="procTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Workflow</span>
+        <h2 id="procTitle">从素材到成片，四步走完一轮魔改</h2>
+        <p>流程透明的价值在于可控。每个环节都有明确的输入与交付物，客户可以在任意节点介入，而不必等到成片才看到结果。</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <h3>拆解与评估</h3>
+          <p>拿到原始素材后，我们先做节奏与人物评估，标出可保留的结构优点和必须推翻的问题点。</p>
+        </article>
+        <article class="step reveal">
+          <h3>重写设定</h3>
+          <p>确定新的人物关系、核心欲望与冲突支点，形成一页式的改写字卡，作为后续所有环节的统一依据。</p>
+        </article>
+        <article class="step reveal">
+          <h3>生成与筛选</h3>
+          <p>由AI批量产出对白与分镜候选，编剧与导演组按可拍性、情绪强度与合规风险进行筛选与合并。</p>
+        </article>
+        <article class="step reveal">
+          <h3>配音与交付</h3>
+          <p>完成配音、字幕与审核清单，打包交付成片与工程文件，附一页上线建议与后续续写方向。</p>
+        </article>
+      </div>
+
+      <div class="stats" style="margin-top:2rem" aria-label="工作室数据">
+        <div><strong>1200+</strong><span>累计改写集数</span></div>
+        <div><strong>36h</strong><span>单集平均交付周期</span></div>
+        <div><strong>18</strong><span>覆盖语种与方言</span></div>
+        <div><strong>98%</strong><span>首次审核通过率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section id="insights" aria-labelledby="insTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Insights</span>
+        <h2 id="insTitle">短剧二创观察：改写手法与内容趋势</h2>
+        <p>我们把这些年做过的项目沉淀成可读的经验。下面的内容会持续更新，也会在季度回顾中公开更多方法论细节。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="artSearch" style="font-weight:700;color:var(--ink-2)">站内检索</label>
+        <input id="artSearch" type="search" placeholder="输入关键词，如 结构、配音、审核、反转" autocomplete="off">
+        <button class="btn btn-primary" type="button" id="searchBtn" style="padding:.6rem 1.2rem">搜索</button>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的内容，换个关键词试试，或者直接联系我们索取相关案例。</p>
+
+      <div class="art-grid" id="artGrid">
+        <article class="art reveal" data-tags="结构 反转 剧本">
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70" alt="短剧剧本改写工作区，桌上摊开分集大纲与人物关系图" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>为什么“结构迁移”比原创更快</h3>
+            <p>成熟的爆款结构本身就是被验证过的节奏模板。把人物和动机换掉，保留钩子与反转的位置，能让新故事以更低的试错成本进入拍摄与生成。</p>
+            <div class="foot"><span>方法论 · 6 分钟</span><span>2026-11</span></div>
+          </div>
+        </article>
+        <article class="art reveal" data-tags="配音 字幕 多语">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=70" alt="录音棚内的麦克风与监听耳机，用于AI短剧多语配音录制" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>多语配音里的声纹一致性难题</h3>
+            <p>跨语种配音最容易崩在人物识别度上。同一角色在不同集数里音色漂移，观众会立刻出戏。建立声纹档案是解决这件事成本最低的办法。</p>
+            <div class="foot"><span>音频制作 · 5 分钟</span><span>2026-11</span></div>
+          </div>
+        </article>
+        <article class="art reveal" data-tags="审核 合规 上线">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="内容审核团队查看短剧分集清单与修改批注的电脑屏幕" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>把合规检查提前到剧本阶段</h3>
+            <p>等到成片再审，改动成本往往高出一个量级。剧本阶段做一次逐集核对，能挡掉大部分关系设定与情节边界上的风险，也更容易留下可追溯的记录。</p>
+            <div class="foot"><span>合规实务 · 7 分钟</span><span>2026-10</span></div>
+          </div>
+        </article>
+        <article class="art reveal" data-tags="剧本 人物 动机">
+          <img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=800&q=70" alt="编剧在笔记本上梳理短剧人物动机与关系草图" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>人物动机不成立，反转就只是噪声</h3>
+            <p>很多短剧的问题不在反转数量，而在反转的因果链断裂。观众不是不喜欢意外，而是不接受没有铺垫的意外。动机设定必须站在人物自然反应的范围内。</p>
+            <div class="foot"><span>编剧笔记 · 4 分钟</span><span>2026-10</span></div>
+          </div>
+        </article>
+        <article class="art reveal" data-tags="分镜 画面 镜头">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="分镜草图与镜头运动示意，对应短剧改写中的镜头语言设计" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>用画面替代解释型对白</h3>
+            <p>解释型对白是短剧节奏的隐形杀手。把“他其实早就知道”这类信息交给道具、光线或一个停顿，观众的理解会更顺，情绪也更容易接住。</p>
+            <div class="foot"><span>分镜技巧 · 6 分钟</span><span>2026-09</span></div>
+          </div>
+        </article>
+        <article class="art reveal" data-tags="结构 数据 节奏">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" alt="短剧分集数据看板，展示留存曲线与转折点分布" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>用留存曲线反推该改哪一集</h3>
+            <p>不要凭感觉判断问题出在哪。把分集留存与转折点对齐，通常会看到曲线在特定镜头后明显下滑，那一段就是魔改最该下手的位置。</p>
+            <div class="foot"><span>数据分析 · 5 分钟</span><span>2026-09</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于短剧魔改与AI改写的常见问题</h2>
+        <p>客户最常问到的几件事，我们集中回答在这里。如果还有其他疑问，可以在页面底部留言或预约沟通。</p>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">“魔改”会不会导致作品失去原有特色？<span class="ico">+</span></button>
+          <div class="faq-a">魔改的目标不是抹掉原作的优点，而是保留被验证有效的节奏骨架与情绪逻辑，同时更换人物、动机和表达方式。我们在改写前会明确标注哪些部分必须保留、哪些部分可以推翻，双方签字确认后才进入下一环节。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">AI在流程里到底承担多少工作？<span class="ico">+</span></button>
+          <div class="faq-a">AI主要负责候选方案的批量生成，包括对白初稿、分镜描述与字幕初切。人物动机判断、反转合理性、合规风险与最终取舍由编剧和审核人员完成。AI提高的是产能，不是替代判断。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一轮改写大概需要多长时间？<span class="ico">+</span></button>
+          <div class="faq-a">单集的标准周期约36小时，包含设定确认、生成筛选、配音与审核。如果是整季批量推进，我们通常采用并行排产，二十至三十集的量级一般可在两到三周内完成首轮交付。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">交付物里包含哪些内容？<span class="ico">+</span></button>
+          <div class="faq-a">包含成片文件、逐集剧本、分镜表、配音与字幕文件、审核清单，以及一份上线建议。需要工程文件的客户可以另行申请，我们会按项目规模提供可编辑版本。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">能否只做其中某一个环节？<span class="ico">+</span></button>
+          <div class="faq-a">可以。有的客户只需要分镜生成，有的只需要多语配音，也有的只需要上线前的合规核对。我们支持按模块单独合作，价格与周期依具体模块确认。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2 id="ctaTitle">准备开始你的下一轮魔改</h2>
+        <p>把现有素材、目标平台与期望周期告诉我们，我们会在一个工作日内回复一份初步的改写方向与排产建议。无需先完成完整的项目描述，一集样片也能判断方向。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="openContact">填写合作需求</button>
+          <button class="btn btn-ghost" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Al短剧魔改AV</h3>
+        <p style="margin:0;font-size:.92rem">专注短剧二创与AI辅助改写的工作室，提供剧本重构、分镜生成、多语配音与合规审核的全流程服务。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">工作室介绍</a></li>
+          <li><a href="#services">服务项目</a></li>
+          <li><a href="#process">制作流程</a></li>
+          <li><a href="#insights">观点资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>常用服务</h3>
+        <ul>
+          <li><a href="#services">剧本重构</a></li>
+          <li><a href="#services">分镜生成</a></li>
+          <li><a href="#services">多语配音</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>合作邮箱：hello@magai-studio.example</li>
+          <li>工作日 10:00 - 19:00</li>
+          <li><a href="#contact">提交合作需求</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Al短剧魔改AV 工作室 · 保留所有权利</span>
+      <span>短剧二创 · AI短剧改写 · 分镜生成</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="modal">
+    <h3 id="cmTitle">合作需求填写</h3>
+    <p>请简要描述你的项目：现有素材集数、目标平台、期望交付时间，以及最需要支持的环节。我们会按你留下的方式回复。</p>
+    <form id="contactForm">
+      <p><label for="cmName">称呼</label><br><input id="cmName" name="name" type="text" style="width:100%;padding:.6rem;border:1px solid var(--line);border-radius:10px;font:inherit" required></p>
+      <p><label for="cmBrief">项目简述</label><br><textarea id="cmBrief" name="brief" rows="4" style="width:100%;padding:.6rem;border:1px solid var(--line);border-radius:10px;font:inherit" required></textarea></p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="submit">提交需求</button>
+        <button class="btn btn-ghost" type="button" id="closeModal" style="color:var(--brand);border-color:var(--brand)">先不填写</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && navLinks.classList.contains('open')){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var sections = ['about','services','process','insights','faq','contact'];
+  var linkMap = {};
+  navLinks.querySelectorAll('a').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    linkMap[id] = a;
+  });
+  if('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(linkMap).forEach(function(k){ linkMap[k].classList.remove('active'); });
+          if(linkMap[en.target.id]) linkMap[en.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) navObs.observe(el);
+    });
+  }
+
+  /* 滚动显现 */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var rv = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); rv.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    reveals.forEach(function(el){ rv.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 服务筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var svcCards = document.querySelectorAll('#svcGrid .svc');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.dataset.filter;
+      svcCards.forEach(function(card){
+        var show = (f === 'all' || card.dataset.cat === f);
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var liked = likeBtn.classList.toggle('liked');
+      var n = parseInt(likeBtn.dataset.count, 10) || 0;
+      var cur = liked ? n + 1 : n;
+      likeBtn.dataset.count = n;
+      likeBtn.textContent = (liked ? '♥ ' : '♡ ') + cur;
+      if(liked) showToast('已点赞，感谢支持');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，稍后可在收藏夹查看' : '已取消收藏');
+    }
+  });
+
+  /* 文章检索过滤 */
+  var artInput = document.getElementById('artSearch');
+  var artGrid = document.getElementById('artGrid');
+  var artItems = Array.prototype.slice.call(artGrid.querySelectorAll('.art'));
+  var emptyTip = document.getElementById('emptyTip');
+  function runFilter(){
+    var q = (artInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    artItems.forEach(function(item){
+      var text = (item.textContent + ' ' + (item.dataset.tags||'')).toLowerCase();
+      var match = !q || text.indexOf(q) > -1;
+      item.classList.toggle('hidden', !match);
+      if(match) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+  var searchTimer;
+  artInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runFilter, 180);
+  });
+  document.getElementById('searchBtn').addEventListener('click', runFilter);
+  artInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); runFilter(); }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 需求弹窗 */
+  var modal = document.getElementById('contactModal');
+  var openBtn = document.getElementById('openContact');
+  var closeBtn = document.getElementById('closeModal');
+  function openModal(){
+    modal.classList.add('show');
+    document.getElementById('cmName').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+  }
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    this.reset();
+    showToast('需求已提交，我们将在工作日内回复你');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Al短剧魔改AV",
+  "alternateName": "Al短剧魔改AV工作室",
+  "description": "专注短剧二创与AI辅助改写的工作室，提供剧本重构、分镜生成、多语配音与合规审核服务。",
+  "foundingDate": "2023",
+  "url": "https://magai-studio.example/",
+  "email": "hello@magai-studio.example",
+  "knowsAbout": ["短剧二创", "AI短剧改写", "剧本重构", "分镜生成", "多语配音", "内容合规审核"],
+  "makesOffer": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "爆款结构迁移与剧本重构"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI分镜草图生成与镜头语言改写"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "多语配音与字幕时间轴对齐"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "上线前合规审核清单"}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Al短剧魔改AV",
+  "url": "https://magai-studio.example/",
+  "inLanguage": "zh-CN",
+  "description": "Al短剧魔改AV官方网站，介绍短剧二创、AI短剧改写、分镜生成与合规审核服务。"
+}
+</script>
+
+</body>
+</html>
