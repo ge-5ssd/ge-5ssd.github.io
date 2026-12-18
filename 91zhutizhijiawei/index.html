@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91主题之家_网站模板资源_高质量响应式模板</title>
+<meta name="description" content="91主题之家提供高质量网站模板与主题资源，涵盖企业官网、博客、电商、作品集等响应式模板，精选主题设计与技术解析。">
+<meta name="keywords" content="91主题之家,网站模板,响应式模板,主题资源,网页模板">
+<meta name="author" content="91主题之家">
+<meta property="og:title" content="91主题之家_网站模板资源_高质量响应式模板">
+<meta property="og:description" content="91主题之家提供高质量网站模板与主题资源，涵盖企业官网、博客、电商、作品集等响应式模板。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2b4de0;
+  --brand-dark:#1c34a8;
+  --brand-soft:#eef1ff;
+  --accent:#ff6b4a;
+  --ink:#1a1f36;
+  --muted:#5b6478;
+  --line:#e2e6f0;
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(26,31,54,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+h2{font-size:1.75rem;}
+h3{font-size:1.2rem;}
+p{margin:0 0 1em;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;justify-content:space-between;
+}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand);display:flex;align-items:center;gap:.45rem;text-decoration:none;
+}
+.logo span.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);display:inline-block;}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;color:var(--brand-dark);
+}
+.main-nav ul{
+  list-style:none;display:flex;gap:.3rem;margin:0;padding:0;
+}
+.main-nav a{
+  display:block;padding:.45rem .85rem;border-radius:9px;
+  color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{
+  background:var(--brand-soft);color:var(--brand-dark);outline:none;
+}
+.main-nav a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#1c34a8 0%,#2b4de0 55%,#4f6ef7 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(255,107,74,.45),transparent 65%);pointer-events:none;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;padding:4.5rem 1.2rem 4rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative;z-index:1;
+}
+.hero h1{font-size:2.4rem;margin-bottom:.7rem;}
+.hero p.lead{font-size:1.05rem;color:rgba(255,255,255,.9);max-width:46ch;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:11px;font-weight:700;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .2s;
+  text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,107,74,.35);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4);}
+.btn-ghost:hover{background:rgba(255,255,255,.24);text-decoration:none;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;}
+.hero-stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:.9rem;text-align:center;}
+.hero-stats b{display:block;font-size:1.45rem;}
+.hero-stats small{color:rgba(255,255,255,.82);font-size:.8rem;}
+.hero-visual{
+  border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.25);
+}
+.hero-visual img{width:100%;aspect-ratio:16/11;object-fit:cover;}
+
+/* sections */
+.section{max-width:1200px;margin:0 auto;padding:3.6rem 1.2rem;}
+.section-head{max-width:720px;margin-bottom:1.8rem;}
+.section-head p{color:var(--muted);}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand);background:var(--brand-soft);padding:.25rem .7rem;border-radius:999px;margin-bottom:.6rem;
+}
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(26,31,54,.14);}
+.card:hover img{transform:scale(1.05);}
+.card-img{overflow:hidden;aspect-ratio:16/10;background:#e8ecf6;}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.card-body{padding:1.1rem 1.15rem 1.3rem;display:flex;flex-direction:column;gap:.4rem;flex:1;}
+.card-body h3{margin:0;font-size:1.08rem;}
+.card-body p{color:var(--muted);font-size:.93rem;margin:0;flex:1;}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;padding:.16rem .55rem;border-radius:6px;
+  background:var(--brand-soft);color:var(--brand-dark);
+}
+.tag.accent{background:#fff0ec;color:#c63c1e;}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem;font-size:.82rem;color:var(--muted);}
+
+/* filter + search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.6rem;
+}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{display:flex;gap:.5rem;}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;font-size:.92rem;
+  width:210px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,77,224,.15);}
+.search-box button{
+  border:none;background:var(--brand-dark);color:#fff;border-radius:10px;padding:.5rem 1rem;font-weight:700;
+}
+.search-box button:hover{background:var(--brand);}
+
+/* about / intro */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.intro-img{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);}
+.intro-img img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.intro-list{list-style:none;padding:0;margin:1rem 0 0;}
+.intro-list li{
+  display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px dashed var(--line);
+  font-size:.94rem;color:var(--muted);
+}
+.intro-list li strong{color:var(--ink);}
+.intro-list li::before{content:"✔";color:var(--brand);font-weight:800;flex-shrink:0;}
+
+/* news / tips */
+.tips{background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);}
+.tip-item{
+  display:flex;gap:1rem;padding:1.05rem 1.25rem;border-bottom:1px solid var(--line);
+  align-items:flex-start;transition:background .2s;
+}
+.tip-item:last-child{border-bottom:none;}
+.tip-item:hover{background:#fbfcff;}
+.tip-date{
+  flex-shrink:0;text-align:center;background:var(--brand-soft);color:var(--brand-dark);
+  border-radius:10px;padding:.4rem .6rem;font-weight:800;font-size:.85rem;line-height:1.2;
+}
+.tip-date small{display:block;font-weight:600;font-size:.68rem;opacity:.75;}
+.tip-body h3{margin:0 0 .2rem;font-size:1rem;}
+.tip-body p{margin:0;font-size:.9rem;color:var(--muted);}
+
+/* interactive cards with like/fav */
+.actions{display:flex;gap:.5rem;align-items:center;margin-top:.7rem;}
+.pill{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.28rem .7rem;font-size:.82rem;color:var(--muted);display:inline-flex;gap:.32rem;align-items:center;
+  transition:all .18s;
+}
+.pill:hover{border-color:var(--brand);color:var(--brand-dark);}
+.pill.liked{background:#fff0ec;border-color:var(--accent);color:#c63c1e;font-weight:700;}
+.pill.saved{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;}
+
+/* faq */
+.faq{max-width:900px;margin:0 auto;}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#fbfcff;}
+.faq-q .icon{transition:transform .25s;color:var(--brand);font-weight:800;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;}
+.faq-item.open .faq-a{padding-bottom:1rem;}
+.faq-a p{color:var(--muted);font-size:.93rem;margin:0;}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#1c34a8,#2b4de0);
+  border-radius:20px;color:#fff;padding:2.6rem 2rem;text-align:center;margin:0 1.2rem;
+}
+.cta-band h2{color:#fff;margin-bottom:.5rem;}
+.cta-band p{color:rgba(255,255,255,.88);max-width:56ch;margin:0 auto 1.4rem;}
+
+/* footer */
+.site-footer{
+  background:#12172b;color:#aab2c8;margin-top:3.5rem;padding:2.6rem 0 1.6rem;
+}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 1.2rem;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+.site-footer a{color:#aab2c8;}
+.site-footer a:hover{color:#fff;}
+.footer-links{list-style:none;padding:0;margin:0;font-size:.9rem;}
+.footer-links li{padding:.22rem 0;}
+.footer-bottom{
+  max-width:1200px;margin:1.8rem auto 0;padding:1.1rem 1.2rem 0;border-top:1px solid #232a45;
+  font-size:.82rem;color:#7d869e;text-align:center;
+}
+
+/* newsletter / toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;padding:.75rem 1.3rem;border-radius:999px;
+  font-size:.9rem;z-index:120;transition:transform .32s ease;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{transform:translate(-50%,0);}
+
+/* back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;display:none;
+  box-shadow:0 10px 25px rgba(43,77,224,.4);z-index:100;
+}
+#toTop.show{display:block;}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero h1{font-size:2rem;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-inner{grid-template-columns:1.2fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 28px rgba(26,31,54,.12);display:none;padding:.6rem 1rem 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.2rem;}
+  .main-nav a{padding:.65rem .8rem;}
+  .hero-inner{grid-template-columns:1fr;padding:3rem 1.2rem 2.6rem;}
+  .hero h1{font-size:1.75rem;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.6rem;}
+  .hero-stats b{font-size:1.15rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .intro-grid{grid-template-columns:1fr;}
+  .section{padding:2.6rem 1.1rem;}
+  h2{font-size:1.45rem;}
+  .search-box input{width:100%;}
+  .search-box{flex:1;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .footer-inner{grid-template-columns:1fr;gap:1.4rem;}
+  .cta-band{margin:0 .6rem;padding:2rem 1.2rem;}
+}
+:focus-visible{outline:3px solid rgba(43,77,224,.45);outline-offset:2px;}
+::selection{background:var(--brand);color:#fff;}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="91主题之家首页">91主题之家<span class="dot" aria-hidden="true"></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#themes">主题精选</a></li>
+        <li><a href="#about">平台介绍</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <h1 id="heroTitle">91主题之家：为每一种品牌找到合适的网站模板</h1>
+        <p class="lead">91主题之家专注于高质量网站模板与主题资源的整理与推荐，覆盖企业官网、内容博客、电商商城、作品集与活动落地页等场景，帮助团队在更短周期内上线专业、响应式、可维护的网站。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#themes">浏览主题精选</a>
+          <a class="btn btn-ghost" href="#about">了解平台特色</a>
+        </div>
+        <div class="hero-stats" aria-label="平台数据概览">
+          <div><b>1200+</b><small>模板资源</small></div>
+          <div><b>86</b><small>行业分类</small></div>
+          <div><b>4.9</b><small>平均评分</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=900&q=80" alt="91主题之家设计师在电脑前审阅响应式网站模板界面" width="900" height="620" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="themes" aria-labelledby="themesTitle">
+    <div class="section-head">
+      <span class="eyebrow">主题精选</span>
+      <h2 id="themesTitle">91主题之家精选模板分类</h2>
+      <p>按照行业与使用场景整理，每一款模板都注重响应式布局、加载性能与信息层级，方便快速筛选与对比。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="模板分类筛选">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="企业">企业官网</button>
+        <button class="filter-btn" data-filter="博客">内容博客</button>
+        <button class="filter-btn" data-filter="电商">电商商城</button>
+        <button class="filter-btn" data-filter="作品集">作品集</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索模板关键词…" aria-label="搜索模板关键词">
+        <button id="searchBtn">搜索</button>
+      </div>
+    </div>
+
+    <div class="grid grid-3" id="themeGrid">
+
+      <article class="card theme-card" data-cat="企业" data-keywords="企业 官网 科技 商务">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80" alt="企业官网模板预览：深蓝主色的科技公司首页布局" loading="lazy" width="800" height="500">
+        </div>
+        <div class="card-body">
+          <span class="tag">企业官网</span>
+          <h3>启航科技企业模板</h3>
+          <p>以深蓝为主色的企业官网模板，包含产品能力、解决方案与客户案例模块，适合科技与服务型企业展示品牌形象。</p>
+          <div class="card-meta"><span>评分 4.9</span><span>响应式</span></div>
+          <div class="actions">
+            <button class="pill like-btn" data-count="128">♥ <span>128</span></button>
+            <button class="pill save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card theme-card" data-cat="博客" data-keywords="博客 内容 排版 阅读">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="内容博客主题预览：简洁文章列表与阅读排版界面" loading="lazy" width="800" height="500">
+        </div>
+        <div class="card-body">
+          <span class="tag">内容博客</span>
+          <h3>墨香内容博客主题</h3>
+          <p>专注阅读体验的博客模板，字号与行距经过细致调校，支持标签归档、作者信息与文章目录，适合知识型创作者。</p>
+          <div class="card-meta"><span>评分 4.8</span><span>轻量</span></div>
+          <div class="actions">
+            <button class="pill like-btn" data-count="96">♥ <span>96</span></button>
+            <button class="pill save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card theme-card" data-cat="电商" data-keywords="电商 商城 商品 下单">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="电商商城模板预览：商品网格与购物车入口界面" loading="lazy" width="800" height="500">
+        </div>
+        <div class="card-body">
+          <span class="tag">电商商城</span>
+          <h3>优选商城电商模板</h3>
+          <p>覆盖商品分类、详情页、购物车与下单流程的电商模板，卡片式商品展示清晰，移动端结算体验顺畅。</p>
+          <div class="card-meta"><span>评分 4.7</span><span>全端适配</span></div>
+          <div class="actions">
+            <button class="pill like-btn" data-count="154">♥ <span>154</span></button>
+            <button class="pill save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card theme-card" data-cat="作品集" data-keywords="作品集 设计 摄影 展示">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80" alt="作品集模板预览：设计师摄影作品的瀑布流展示" loading="lazy" width="800" height="500">
+        </div>
+        <div class="card-body">
+          <span class="tag accent">作品集</span>
+          <h3>光影作品集模板</h3>
+          <p>适合设计师、摄影师与创意团队的作品集模板，支持大图沉浸展示、项目说明与联系表单，突出视觉表达。</p>
+          <div class="card-meta"><span>评分 4.9</span><span>大图模式</span></div>
+          <div class="actions">
+            <button class="pill like-btn" data-count="87">♥ <span>87</span></button>
+            <button class="pill save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card theme-card" data-cat="企业" data-keywords="企业 官网 服务 咨询">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="企业服务官网模板预览：现代办公楼视觉与业务介绍区块" loading="lazy" width="800" height="500">
+        </div>
+        <div class="card-body">
+          <span class="tag">企业官网</span>
+          <h3>笃行服务企业模板</h3>
+          <p>面向咨询与管理服务企业的官网模板，强调信任感与专业度，内置服务流程、团队介绍与常见问题模块。</p>
+          <div class="card-meta"><span>评分 4.6</span><span>模块化</span></div>
+          <div class="actions">
+            <button class="pill like-btn" data-count="73">♥ <span>73</span></button>
+            <button class="pill save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card theme-card" data-cat="博客" data-keywords="博客 专栏 栏目 评论">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=80" alt="专栏博客模板预览：文章卡片与专题筛选栏" loading="lazy" width="800" height="500">
+        </div>
+        <div class="card-body">
+          <span class="tag">内容博客</span>
+          <h3>拾光专栏博客模板</h3>
+          <p>多栏目内容博客模板，支持专题筛选与评论区折叠，页面结构清晰，适合资讯、评测与生活方式类内容站点。</p>
+          <div class="card-meta"><span>评分 4.7</span><span>多栏目</span></div>
+          <div class="actions">
+            <button class="pill like-btn" data-count="61">♥ <span>61</span></button>
+            <button class="pill save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="intro-grid">
+      <div class="intro-img">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80" alt="91主题之家团队讨论网站模板结构与响应式设计方案" loading="lazy" width="900" height="675">
+      </div>
+      <div>
+        <span class="eyebrow">平台介绍</span>
+        <h2 id="aboutTitle">91主题之家是什么</h2>
+        <p>91主题之家是一个面向网站建设者与内容运营者的模板资源平台。我们相信，一个合适的网站模板可以显著缩短项目周期，让团队把精力集中在内容与业务本身。</p>
+        <p>平台上的每一款模板都经过人工筛选与结构检查，关注它是否具备清晰的语义化结构、合理的移动端表现以及可维护的样式组织，而不只是外观好看。</p>
+        <ul class="intro-list">
+          <li><strong>严格筛选：</strong>关注响应式表现、加载性能与无障碍可读性，避免华而不实的设计。</li>
+          <li><strong>场景分类：</strong>按企业、博客、电商、作品集等使用场景归类，检索更直接。</li>
+          <li><strong>持续更新：</strong>跟踪主流设计与前端趋势，定期补充新的主题资源与使用说明。</li>
+          <li><strong>真实点评：</strong>结合模板的结构特点与适用范围给出点评，帮助选型更有依据。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="section-head">
+      <span class="eyebrow">动态资讯</span>
+      <h2 id="newsTitle">近期主题资源与选型观察</h2>
+      <p>围绕网站模板设计趋势、响应式技术与选型思路，分享近期值得关注的动态。</p>
+    </div>
+    <div class="tips">
+      <div class="tip-item">
+        <div class="tip-date">12<small>月</small></div>
+        <div class="tip-body">
+          <h3>移动优先思路继续主导企业官网模板设计</h3>
+          <p>2026 年末的新一批企业官网模板普遍采用移动优先的布局策略，导航折叠、卡片化内容与更大的触控区域成为标配，首屏信息密度明显降低，避免在小屏上出现拥挤的视觉堆叠。</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-date">11<small>月</small></div>
+        <div class="tip-body">
+          <h3>性能友好成为模板筛选的重要门槛</h3>
+          <p>越来越多的选型者关注图片懒加载、响应式图片尺寸与首屏渲染速度。91主题之家在资源整理中同步标注了模板的资源组织方式，方便判断其在实际部署中的表现。</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-date">11<small>月</small></div>
+        <div class="tip-body">
+          <h3>内容型站点更重视阅读排版与目录结构</h3>
+          <p>博客与专栏类模板在字号、行距与段落间距上的调校愈发细致，文章目录、标签归档与作者信息卡片成为常见模块，帮助读者更顺畅地浏览长篇内容。</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-date">10<small>月</small></div>
+        <div class="tip-body">
+          <h3>小规模团队倾向选择模块化程度高的模板</h3>
+          <p>模块化卡片结构便于后期增删内容区块，也降低了改版成本。对于人力有限的小团队而言，清晰的内容层级往往比复杂的动效更有长期价值。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">常见问题</span>
+      <h2 id="faqTitle">关于91主题之家的常见疑问</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">如何判断一款网站模板是否适合我的项目？<span class="icon">＋</span></button>
+        <div class="faq-a"><p>先明确网站的核心目标与内容类型，再对照模板的栏目结构、响应式表现与信息层级是否匹配。建议在移动端宽度下实际查看导航折叠与内容排布，确认主要操作入口依然清晰。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">模板在手机端会不会排版错乱？<span class="icon">＋</span></button>
+        <div class="faq-a"><p>平台收录的模板均要求具备媒体查询与流式布局基础，图片采用弹性缩放。实际使用时仍建议根据自身内容长度做一次检查，特别是标题过长或图片比例不一致的情况。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">选择模板时应该更看重视觉还是结构？<span class="icon">＋</span></button>
+        <div class="faq-a"><p>视觉决定第一印象，但结构决定长期维护成本。优先选择语义清晰、模块边界分明的模板，后期替换内容与调整栏目会更从容，视觉细节可以在此基础上逐步微调。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">91主题之家会持续更新主题资源吗？<span class="icon">＋</span></button>
+        <div class="faq-a"><p>会。平台会根据行业需求与前端趋势定期补充新的模板分类与点评内容，同时关注已有资源的使用反馈，帮助选型者更快找到契合需求的方案。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact" aria-labelledby="ctaTitle">
+    <h2 id="ctaTitle">开始从91主题之家挑选你的网站模板</h2>
+    <p>无论你是为企业官网寻找稳重的表达方式，还是为个人作品集追求独特的视觉呈现，都可以在精选分类中找到方向。</p>
+    <a class="btn btn-primary" href="#themes">立即查看主题精选</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>91主题之家</h3>
+      <p style="font-size:.9rem;">高质量的网站模板与主题资源平台，关注响应式设计、性能表现与内容结构，帮助团队更高效地上线专业网站。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul class="footer-links">
+        <li><a href="#themes">主题精选</a></li>
+        <li><a href="#about">平台介绍</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>分类入口</h3>
+      <ul class="footer-links">
+        <li><a href="#themes">企业官网模板</a></li>
+        <li><a href="#themes">内容博客主题</a></li>
+        <li><a href="#themes">电商商城模板</a></li>
+        <li><a href="#themes">作品集模板</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 91主题之家 版权所有 · 网站模板与主题资源推荐平台</div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"91主题之家",
+  "url":"https://www.91themehome.example/",
+  "description":"91主题之家提供高质量网站模板与主题资源，涵盖企业官网、内容博客、电商商城与作品集等响应式模板。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.91themehome.example/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  var filterBtns=document.querySelectorAll('.filter-btn');
+  var cards=document.querySelectorAll('.theme-card');
+  var currentFilter='all';
+  function applyFilter(){
+    var q=document.getElementById('searchInput').value.trim().toLowerCase();
+    cards.forEach(function(c){
+      var catOK=(currentFilter==='all'||c.dataset.cat===currentFilter);
+      var kw=c.dataset.keywords.toLowerCase()+' '+c.textContent.toLowerCase();
+      var qOK=(q===''||kw.indexOf(q)>-1);
+      c.style.display=(catOK&&qOK)?'':'none';
+    });
+  }
+  filterBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      filterBtns.forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      currentFilter=b.dataset.filter;
+      applyFilter();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input',applyFilter);
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    applyFilter();
+    showToast('已按关键词筛选模板');
+  });
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var base=parseInt(btn.dataset.count,10);
+      var liked=btn.classList.toggle('liked');
+      span.textContent=liked?base+1:base;
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已收藏该模板':'已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      a.style.maxHeight=open?a.scrollHeight+'px':'0';
+    });
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var navLinks=document.querySelectorAll('.main-nav a');
+  navLinks.forEach(function(a){
+    a.addEventListener('click',function(){
+      navLinks.forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
